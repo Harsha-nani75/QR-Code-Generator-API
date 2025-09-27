@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-qrcode"></i> QR Code Generator</h1>
+                <p>Generate QR codes instantly for any text or URL</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="generator-section">
+                <div class="input-section">
+                    <div class="form-group">
+                        <label for="qr-text">
+                            <i class="fas fa-edit"></i> Enter text or URL:
+                        </label>
+                        <textarea 
+                            id="qr-text" 
+                            placeholder="Enter the text, URL, or data you want to encode..."
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <div class="options-section">
+                        <h3><i class="fas fa-cog"></i> Options</h3>
+                        
+                        <div class="options-grid">
+                            <div class="option-group">
+                                <label for="qr-size">Size:</label>
+                                <select id="qr-size">
+                                    <option value="128">Small (128px)</option>
+                                    <option value="256" selected>Medium (256px)</option>
+                                    <option value="512">Large (512px)</option>
+                                    <option value="1024">Extra Large (1024px)</option>
+                                </select>
+                            </div>
+
+                            <div class="option-group">
+                                <label for="qr-color">Color:</label>
+                                <input type="color" id="qr-color" value="#000000">
+                            </div>
+
+                            <div class="option-group">
+                                <label for="qr-bg-color">Background:</label>
+                                <input type="color" id="qr-bg-color" value="#ffffff">
+                            </div>
+
+                            <div class="option-group">
+                                <label for="qr-margin">Margin:</label>
+                                <select id="qr-margin">
+                                    <option value="0">None</option>
+                                    <option value="1" selected>Small</option>
+                                    <option value="2">Medium</option>
+                                    <option value="4">Large</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="generate-btn" class="btn btn-primary">
+                            <i class="fas fa-magic"></i> Generate QR Code
+                        </button>
+                        <button id="clear-btn" class="btn btn-secondary">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="output-section">
+                    <div class="qr-display" id="qr-display">
+                        <div class="placeholder">
+                            <i class="fas fa-qrcode"></i>
+                            <p>Your QR code will appear here</p>
+                        </div>
+                    </div>
+
+                    <div class="download-section" id="download-section" style="display: none;">
+                        <button id="download-png" class="btn btn-download">
+                            <i class="fas fa-download"></i> Download PNG
+                        </button>
+                        <button id="download-svg" class="btn btn-download">
+                            <i class="fas fa-download"></i> Download SVG
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="examples-section">
+                <h3><i class="fas fa-lightbulb"></i> Examples</h3>
+                <div class="examples-grid">
+                    <button class="example-btn" data-text="https://www.google.com">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button class="example-btn" data-text="mailto:example@email.com">
+                        <i class="fas fa-envelope"></i> Email
+                    </button>
+                    <button class="example-btn" data-text="tel:+1234567890">
+                        <i class="fas fa-phone"></i> Phone
+                    </button>
+                    <button class="example-btn" data-text="SMS:+1234567890:Hello World">
+                        <i class="fas fa-sms"></i> SMS
+                    </button>
+                    <button class="example-btn" data-text="WIFI:T:WPA;S:MyNetwork;P:password123;;">
+                        <i class="fas fa-wifi"></i> WiFi
+                    </button>
+                    <button class="example-btn" data-text="Hello, World! This is a QR code.">
+                        <i class="fas fa-text-width"></i> Text
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 QR Code Generator. Built with Node.js & Express.</p>
+        </footer>
+    </div>
+
+    <div class="loading-overlay" id="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Generating QR Code...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
